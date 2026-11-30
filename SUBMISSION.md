@@ -56,12 +56,6 @@ The public Docker web service is backed by a Render PostgreSQL database.
 - Backend pytest suite: 3 tests passed
 - GitHub Actions CI run: passed
 - Public health endpoint, demo login, and CORS preflight: verified
-
-## Manual next steps
-
-1. Record the 3–5-minute walkthrough and add its URL to the handoff documentation.
-2. Review Render's current free-tier limits before relying on the deployment for long-term persistence.
-
 ## Final handoff
 
 The project files and screenshots are organized in a local handoff folder at `../Ajaia Docs Final Delivery/`, ready to upload to Google Drive. Google Drive is not signed in or mounted on this computer, so no remote Drive folder has been created.
