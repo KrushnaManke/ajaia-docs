@@ -13,11 +13,11 @@
 
 ## Repository
 
-This workspace directory contains the complete source.
+[https://github.com/KrushnaManke/ajaia-docs](https://github.com/KrushnaManke/ajaia-docs) — public repository.
 
 ## Live application
 
-Running locally at `http://127.0.0.1:5173`; the backend runs at `http://127.0.0.1:8001`. No public deployment was created because hosting credentials were not provided.
+Not publicly deployed. Follow the README to run the app locally. Hosting credentials and a persistent production database have not been configured.
 
 ## Demo credentials
 
@@ -36,11 +36,11 @@ Running locally at `http://127.0.0.1:5173`; the backend runs at `http://127.0.0.
 - Sharing and revocation APIs
 - Dashboard and editor UI
 - Automated authentication, authorization, sharing, and upload tests
+- Public GitHub repository with branded README, project artwork, contribution/security guides, issue templates, and GitHub Actions CI
 
 ## Not completed
 
-- Public deployment
-- GitHub repository publication
+- Public application deployment
 - Walkthrough video
 - DOCX import
 - Real-time collaboration
@@ -50,15 +50,14 @@ Running locally at `http://127.0.0.1:5173`; the backend runs at `http://127.0.0.
 
 - Frontend production build: passed
 - Backend pytest suite: 3 tests passed
+- GitHub Actions CI run: passed
 - Live local health check: passed
 - Live local login: passed
 - Live local document creation: passed
 
 ## Manual next steps
 
-1. Start the backend and frontend using README commands.
-2. Publish the source repository.
-3. Provision PostgreSQL/Supabase and configure environment variables.
-4. Deploy backend and frontend.
-5. Record the 3–5-minute walkthrough.
-6. Enter the resulting URL in `WALKTHROUGH_URL.txt` and the live URL in `LIVE_URL.txt`.
+1. Provision PostgreSQL/Supabase and configure environment variables.
+2. Deploy backend and frontend.
+3. Record the 3–5-minute walkthrough.
+4. Enter the resulting URL in `WALKTHROUGH_URL.txt` and the live URL in `LIVE_URL.txt`.
