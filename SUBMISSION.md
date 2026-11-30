@@ -38,7 +38,7 @@ Not publicly deployed. Follow the README to run the app locally. Hosting credent
 - Dashboard and editor UI
 - Automated authentication, authorization, sharing, and upload tests
 - Public GitHub repository with branded README, project artwork, contribution/security guides, issue templates, and GitHub Actions CI
-- Three application screenshots in `docs/screenshots/`
+- Four application screenshots in `docs/screenshots/`: login, dashboard, editor, and sharing dialog
 
 ## Not completed
 

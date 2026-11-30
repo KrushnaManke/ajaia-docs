@@ -48,8 +48,12 @@ Ajaia Docs is a lightweight document workspace built around a practical team wor
 These are captures of the working local application using isolated demo data.
 
 <div align="center">
+  <img src="docs/screenshots/login.png" alt="Ajaia Docs demo sign-in screen" width="32%" />
   <img src="docs/screenshots/dashboard.png" alt="Ajaia Docs dashboard" width="32%" />
   <img src="docs/screenshots/editor.png" alt="Ajaia Docs rich-text editor with a saved product brief" width="32%" />
+</div>
+
+<div align="center">
   <img src="docs/screenshots/share-dialog.png" alt="Ajaia Docs sharing dialog showing an editor collaborator" width="32%" />
 </div>
 
