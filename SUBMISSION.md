@@ -41,10 +41,10 @@ The public Docker web service is backed by a Render PostgreSQL database.
 - Automated authentication, authorization, sharing, and upload tests
 - Public GitHub repository with branded README, project artwork, contribution/security guides, issue templates, and GitHub Actions CI
 - Four application screenshots in `docs/screenshots/`: login, dashboard, editor, and sharing dialog
+- Public Render deployment with PostgreSQL, defined in `render.yaml`
 
 ## Not completed
 
-- Public application deployment
 - Walkthrough video
 - DOCX import
 - Real-time collaboration
@@ -55,16 +55,12 @@ The public Docker web service is backed by a Render PostgreSQL database.
 - Frontend production build: passed
 - Backend pytest suite: 3 tests passed
 - GitHub Actions CI run: passed
-- Live local health check: passed
-- Live local login: passed
-- Live local document creation: passed
+- Public health endpoint, demo login, and CORS preflight: verified
 
 ## Manual next steps
 
-1. Provision PostgreSQL/Supabase and configure environment variables.
-2. Deploy backend and frontend.
-3. Record the 3–5-minute walkthrough.
-4. Enter the resulting URL in `WALKTHROUGH_URL.txt` and the live URL in `LIVE_URL.txt`.
+1. Record the 3–5-minute walkthrough and add its URL to the handoff documentation.
+2. Review Render's current free-tier limits before relying on the deployment for long-term persistence.
 
 ## Final handoff
 

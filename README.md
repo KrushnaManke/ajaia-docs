@@ -141,7 +141,7 @@ See [`.env.example`](.env.example) for the variables used by the app:
 - `SESSION_SECRET` — signing key for demo sessions; provide a unique secret in hosted environments
 - `ALLOWED_ORIGINS` — comma-separated browser origins permitted by the API
 
-For a hosted setup, use a persistent PostgreSQL service and deploy the API and frontend separately (for example, Render and Vercel). Configure the frontend origin in the backend CORS allowlist. Deployment is not included in this repository yet; see [known limitations](#scope-and-limitations).
+The public deployment is hosted on Render as one Docker service with a PostgreSQL database, configured by [`render.yaml`](render.yaml). Open the [live application](https://ajaia-docs-xkab.onrender.com) or check its [health endpoint](https://ajaia-docs-xkab.onrender.com/health). The free web service may sleep when idle and take up to about 50 seconds to wake.
 
 ## Security notes
 
@@ -154,7 +154,8 @@ Please report security concerns privately; see [`SECURITY.md`](SECURITY.md).
 
 ## Scope and limitations
 
-- No live hosted demo or walkthrough recording is published yet.
+- No walkthrough recording is published yet.
+- The Render deployment uses free-tier resources; review their current limits before relying on it for long-term persistence or production workloads.
 - DOCX, real-time co-editing, comments, version history, and export are not implemented.
 - Demo login is deliberately simple; production use needs a proper identity provider, password hashing policy, session rotation/revocation, and operational hardening.
 
