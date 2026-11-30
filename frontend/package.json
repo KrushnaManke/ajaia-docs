@@ -1,7 +1,8 @@
 {
-  "name": "frontend",
+  "name": "ajaia-docs-web",
   "private": true,
   "version": "0.0.0",
+  "description": "React web client for Ajaia Docs, a collaborative document editor",
   "type": "module",
   "scripts": {
     "dev": "vite",

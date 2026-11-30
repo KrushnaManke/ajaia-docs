@@ -1,45 +1,69 @@
-# Ajaia Docs
+<div align="center">
+  <img src="docs/images/ajaia-banner.svg" alt="Ajaia Docs — write together, keep work moving" width="100%" />
 
-A lightweight collaborative rich-text document editor built for the Ajaia full-stack assignment.
+  <h1>Ajaia Docs</h1>
+  <p><strong>A small, thoughtful collaborative editor for teams that need to get work done.</strong></p>
+  <p>
+    <a href="#features">Features</a> ·
+    <a href="#quick-start">Quick start</a> ·
+    <a href="ARCHITECTURE.md">Architecture</a> ·
+    <a href="CONTRIBUTING.md">Contributing</a>
+  </p>
+
+  <img alt="CI" src="https://github.com/KrushnaManke/ajaia-docs/actions/workflows/ci.yml/badge.svg" />
+  <img alt="React" src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white" />
+  <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white" />
+  <img alt="Status" src="https://img.shields.io/badge/status-early%20MVP-7655d6" />
+</div>
+
+<br />
+
+> **Project status:** Working local MVP. Public hosting is not configured yet. Demo accounts and the local setup below let you run it yourself.
+
+## What is Ajaia Docs?
+
+Ajaia Docs is a lightweight document workspace built around a practical team workflow: write a document, import notes, share it with a teammate, and keep edits saved. It focuses on useful collaboration basics rather than trying to recreate a full office suite.
 
 ## Features
 
-- Email/password demo authentication with signed server sessions
-- Document creation, renaming, deletion, rich-text editing, and debounced autosave
-- Bold, italic, underline, headings, bullet lists, and numbered lists
-- Persistent structured Tiptap JSON content
-- TXT and Markdown file import
-- Owner/editor sharing, collaborator listing, and access revocation
-- Backend authorization for every document operation
-- Responsive dashboard and editor
+| Area | Included |
+| --- | --- |
+| Writing | Rich-text editor with bold, italic, underline, headings, and ordered or bulleted lists |
+| Saving | Structured Tiptap JSON, debounced autosave, save status, and retry after errors |
+| Organization | Create, rename, search, reopen, and delete documents |
+| Import | `.txt` and `.md` files, up to 2 MB; Markdown headings and inline formatting are converted |
+| Collaboration | Owner/editor access, collaborator list, share, revoke, and server-side permission checks |
+| Persistence | SQLite locally; SQLAlchemy configuration supports PostgreSQL deployments |
+| Testing | FastAPI tests cover private access, sharing, upload validation, and session behavior |
 
-## Technology
+## Product preview
 
-- Frontend: React, TypeScript, Vite, Tiptap, React Router, Lucide
-- Backend: Python, FastAPI, SQLAlchemy, Pydantic
-- Database: SQLite for local development; PostgreSQL/Supabase-compatible models for deployment
-- Tests: pytest and FastAPI TestClient
+<div align="center">
+  <img src="docs/images/workspace-preview.svg" alt="Illustration of the Ajaia Docs workspace and document editor" width="100%" />
+</div>
 
-## Prerequisites
+## Quick start
+
+### Requirements
 
 - Python 3.9+
-- Bun 1.4+ or Node.js 20+
+- Bun 1.4+ (or Node.js 20+ with npm)
 
-## Local setup
-
-### Backend
+### 1. Start the API
 
 ```bash
 cd backend
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 ```
 
-> macOS note: use `source .venv/bin/activate`.
+The API is at `http://127.0.0.1:8001`; interactive API docs are at `/docs`.
 
-### Frontend
+### 2. Start the web app
+
+In another terminal:
 
 ```bash
 cd frontend
@@ -49,51 +73,96 @@ bun run dev
 
 Open `http://localhost:5173`.
 
-## Demo accounts
+The Vite app uses `http://127.0.0.1:8001` by default. To point it elsewhere, set `VITE_API_URL` before starting the dev server.
 
-All accounts use password `password`:
+## Demo sign-in
 
-- `krishna@example.com`
-- `rahul@example.com`
-- `priya@example.com`
+The backend seeds three demo identities at startup. They all use the demo password `password`:
 
-## Environment variables
+| Name | Email |
+| --- | --- |
+| Krishna | `krishna@example.com` |
+| Rahul | `rahul@example.com` |
+| Priya | `priya@example.com` |
 
-Copy `.env.example` to `.env` and adjust:
+Sign in as Krishna, create a document, and share it with Rahul to try the collaboration flow. **These are demonstration credentials only. Do not use this authentication setup for real or sensitive data.**
 
-- `VITE_API_URL`: frontend API origin
-- `DATABASE_URL`: local SQLite or production PostgreSQL URL
-- `SESSION_SECRET`: secret used to sign demo sessions
-- `ALLOWED_ORIGINS`: comma-separated browser origins
-
-Never commit database credentials or session secrets.
-
-## Supported imports
-
-- `.txt`, maximum 2 MB
-- `.md`, maximum 2 MB
-- DOCX is not implemented
-
-## Tests
+## Quality checks
 
 ```bash
+# Backend tests
 cd backend
-pytest -q
-```
+python3 -m pytest -q
 
-## Build
-
-```bash
-cd frontend
+# Frontend type-check and production bundle
+cd ../frontend
 bun run build
 ```
 
-## Deployment
+GitHub Actions runs both checks on pushes and pull requests.
 
-Deploy the backend to Render or another Python host with `DATABASE_URL`, `SESSION_SECRET`, and `ALLOWED_ORIGINS` configured. Deploy the frontend to Vercel with `VITE_API_URL` set to the public backend URL. For persistent production storage, use PostgreSQL/Supabase and set `DATABASE_URL` to a server-side pooler connection. Configure CORS to include only the production frontend origin.
+## Project map
 
-## Known limitations
+```text
+.
+├── backend/
+│   ├── app/             # FastAPI routes, auth, models, and permissions
+│   └── tests/           # API and authorization tests
+├── frontend/
+│   └── src/             # React app, Tiptap editor, and styles
+├── docs/images/         # Repository artwork and product illustration
+├── AI_WORKFLOW.md
+├── ARCHITECTURE.md
+└── SUBMISSION.md
+```
 
-- Demo authentication is not enterprise authentication.
-- There is no real-time collaboration or presence.
-- DOCX, comments, version history, and PDF/Markdown export are not implemented.
+## Configuration and deployment
+
+See [`.env.example`](.env.example) for the variables used by the app:
+
+- `VITE_API_URL` — frontend API origin
+- `DATABASE_URL` — SQLite locally or PostgreSQL in a hosted environment
+- `SESSION_SECRET` — signing key for demo sessions; provide a unique secret in hosted environments
+- `ALLOWED_ORIGINS` — comma-separated browser origins permitted by the API
+
+For a hosted setup, use a persistent PostgreSQL service and deploy the API and frontend separately (for example, Render and Vercel). Configure the frontend origin in the backend CORS allowlist. Deployment is not included in this repository yet; see [known limitations](#scope-and-limitations).
+
+## Security notes
+
+- Document access is checked by the API; client-provided user IDs are not treated as identity.
+- Uploads are restricted to TXT/Markdown, checked for size and UTF-8 validity, and never executed.
+- Secrets belong in environment variables, not commits.
+- The seeded password hashing and demo session setup are assignment-grade demonstration code, not production authentication.
+
+Please report security concerns privately; see [`SECURITY.md`](SECURITY.md).
+
+## Scope and limitations
+
+- No live hosted demo or walkthrough recording is published yet.
+- DOCX, real-time co-editing, comments, version history, and export are not implemented.
+- Demo login is deliberately simple; production use needs a proper identity provider, password hashing policy, session rotation/revocation, and operational hardening.
+
+See [the architecture notes](ARCHITECTURE.md) for design decisions and tradeoffs.
+
+## Contributing
+
+Issues and pull requests are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before making a change.
+
+If this project is useful to you, consider [starring the repository](https://github.com/KrushnaManke/ajaia-docs/stargazers). Stars help other people discover it, but are never guaranteed.
+
+## Links
+
+- [Architecture](ARCHITECTURE.md)
+- [Contribution guide](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [AI workflow notes](AI_WORKFLOW.md)
+- [Submission status](SUBMISSION.md)
+- [Issue tracker](https://github.com/KrushnaManke/ajaia-docs/issues)
+
+---
+
+<div align="center">
+  Built as a focused full-stack engineering MVP · React · FastAPI · Tiptap
+  <br />
+  <sub>No license has been selected yet; reuse rights are not granted by publication alone.</sub>
+</div>
