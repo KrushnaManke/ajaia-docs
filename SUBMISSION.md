@@ -18,7 +18,9 @@
 
 ## Live application
 
-Not publicly deployed. Follow the README to run the app locally. Hosting credentials and a persistent production database have not been configured.
+[https://ajaia-docs-xkab.onrender.com](https://ajaia-docs-xkab.onrender.com)
+
+The public Docker web service is backed by a Render PostgreSQL database.
 
 ## Demo credentials
 

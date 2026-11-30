@@ -19,7 +19,7 @@
 
 <br />
 
-> **Project status:** Working local MVP. Public hosting is not configured yet. Demo accounts and the local setup below let you run it yourself.
+> **Project status:** Public deployment is live at [https://ajaia-docs-xkab.onrender.com](https://ajaia-docs-xkab.onrender.com). The free Render instance may take up to 50 seconds to wake after inactivity.
 
 ## What is Ajaia Docs?
 
