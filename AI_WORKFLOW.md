@@ -5,7 +5,7 @@
 - GitHub Copilot/Copilot SDK: implementation planning, code generation, debugging, test drafting, and documentation
 - Existing package ecosystems: Bun, Vite, FastAPI, SQLAlchemy, pytest
 
-No external source or third-party AI service was used to process project data.
+Copilot assisted with the engineering work. No customer data or production credentials were intentionally provided to an AI tool.
 
 ## Material acceleration
 
@@ -29,6 +29,7 @@ No real-time collaboration, comments, version history, PDF export, DOCX support,
 - Backend routes and authorization are covered by pytest where available.
 - File and authentication behavior are exercised through FastAPI TestClient tests.
 - The production build and backend test command are the release gates.
+- The dashboard, editor, and sharing dialog were captured with isolated local demo data; see `docs/screenshots/`.
 
 ## UX evaluation
 

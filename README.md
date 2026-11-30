@@ -5,6 +5,7 @@
   <p><strong>A small, thoughtful collaborative editor for teams that need to get work done.</strong></p>
   <p>
     <a href="#features">Features</a> ·
+    <a href="#screenshots">Screenshots</a> ·
     <a href="#quick-start">Quick start</a> ·
     <a href="ARCHITECTURE.md">Architecture</a> ·
     <a href="CONTRIBUTING.md">Contributing</a>
@@ -40,6 +41,16 @@ Ajaia Docs is a lightweight document workspace built around a practical team wor
 
 <div align="center">
   <img src="docs/images/workspace-preview.svg" alt="Illustration of the Ajaia Docs workspace and document editor" width="100%" />
+</div>
+
+## Screenshots
+
+These are captures of the working local application using isolated demo data.
+
+<div align="center">
+  <img src="docs/screenshots/dashboard.png" alt="Ajaia Docs dashboard" width="32%" />
+  <img src="docs/screenshots/editor.png" alt="Ajaia Docs rich-text editor with a saved product brief" width="32%" />
+  <img src="docs/screenshots/share-dialog.png" alt="Ajaia Docs sharing dialog showing an editor collaborator" width="32%" />
 </div>
 
 ## Quick start
@@ -111,6 +122,7 @@ GitHub Actions runs both checks on pushes and pull requests.
 ├── frontend/
 │   └── src/             # React app, Tiptap editor, and styles
 ├── docs/images/         # Repository artwork and product illustration
+├── docs/screenshots/    # Captures of the working local application
 ├── AI_WORKFLOW.md
 ├── ARCHITECTURE.md
 └── SUBMISSION.md

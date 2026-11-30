@@ -266,8 +266,8 @@ function DocumentPage() {
   useEffect(() => {
     api(`/api/documents/${id}`).then(doc => {
       setDocument(doc); setTitle(doc.title)
-      editor?.commands.setContent(doc.content)
-      editor?.setEditable(doc.permission === 'owner' || doc.permission === 'editor')
+      editor?.commands.setContent(doc.content, { emitUpdate: false })
+      editor?.setEditable(doc.permission === 'owner' || doc.permission === 'editor', false)
     }).catch(err => setError(err instanceof Error ? err.message : 'Could not open document'))
   }, [id])
 

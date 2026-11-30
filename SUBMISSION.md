@@ -10,6 +10,7 @@
 - Environment template
 - Automated backend tests
 - Recording script
+- Dashboard, editor, and sharing-flow screenshots
 
 ## Repository
 
@@ -37,6 +38,7 @@ Not publicly deployed. Follow the README to run the app locally. Hosting credent
 - Dashboard and editor UI
 - Automated authentication, authorization, sharing, and upload tests
 - Public GitHub repository with branded README, project artwork, contribution/security guides, issue templates, and GitHub Actions CI
+- Three application screenshots in `docs/screenshots/`
 
 ## Not completed
 
@@ -61,3 +63,7 @@ Not publicly deployed. Follow the README to run the app locally. Hosting credent
 2. Deploy backend and frontend.
 3. Record the 3–5-minute walkthrough.
 4. Enter the resulting URL in `WALKTHROUGH_URL.txt` and the live URL in `LIVE_URL.txt`.
+
+## Final handoff
+
+The project files and screenshots are organized in a local handoff folder at `../Ajaia Docs Final Delivery/`, ready to upload to Google Drive. Google Drive is not signed in or mounted on this computer, so no remote Drive folder has been created.
