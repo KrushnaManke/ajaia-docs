@@ -14,6 +14,10 @@ class Base(DeclarativeBase):
 
 def build_engine(database_url: str | None = None) -> Engine:
     url = database_url or os.getenv("DATABASE_URL", "sqlite:///./ajaia.db")
+    if url.startswith("postgres://"):
+        url = url.replace("postgres://", "postgresql+psycopg://", 1)
+    elif url.startswith("postgresql://"):
+        url = url.replace("postgresql://", "postgresql+psycopg://", 1)
     connect_args: dict[str, object] = {"check_same_thread": False} if url.startswith("sqlite") else {}
     engine_options: dict[str, object] = {}
     if url in {"sqlite://", "sqlite:///:memory:"}:

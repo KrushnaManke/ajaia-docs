@@ -9,7 +9,10 @@ import {
 } from 'lucide-react'
 import './App.css'
 
-const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8001'
+const API = import.meta.env.VITE_API_URL
+  || (typeof window !== 'undefined' && !['localhost', '127.0.0.1'].includes(window.location.hostname)
+    ? window.location.origin
+    : 'http://127.0.0.1:8001')
 
 type User = { id: string; name: string; email: string }
 type Document = {

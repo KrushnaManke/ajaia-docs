@@ -1,0 +1,22 @@
+databases:
+  - name: ajaia-db
+    plan: free
+    databaseName: ajaia
+    user: ajaia
+
+services:
+  - type: web
+    name: ajaia-docs
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ajaia-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: https://ajaia-docs.onrender.com
